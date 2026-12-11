@@ -1,0 +1,12 @@
+name = "ContinuousTUR"
+version = "0.1.0"
+defaultTargets = ["ContinuousTUR"]
+
+[[require]]
+name = "MathFin"
+git = "https://github.com/formal-applied-math/formal-mathfin"
+rev = "v2.1.0"
+
+[[lean_lib]]
+name = "ContinuousTUR"
+globs = ["ContinuousTUR.+", "ContinuousTUR"]
