@@ -19,15 +19,15 @@ jobs:
       - name: Fetch Mathlib cache
         run: lake exe cache get
 
-      - name: Build ContinuousTUR
-        run: lake build ContinuousTUR
+      - name: Build ContinuousTUR and ContinuousTURAudit
+        run: lake build ContinuousTUR ContinuousTURAudit
 
       - name: Run AxiomAudit
         run: lake env lean ContinuousTUR/AxiomAudit.lean
 
-      - name: Check no sorry in core library
+      - name: Check no sorry in core library or Solution
         run: |
-          if grep -rnE "\bsorry\b" ContinuousTUR.lean ContinuousTUR/; then
-            echo "Found sorry in ContinuousTUR!"
+          if grep -rnE "\bsorry\b" ContinuousTUR.lean ContinuousTUR/ ContinuousTURAudit/Solution.lean; then
+            echo "Found sorry in ContinuousTUR or Solution!"
             exit 1
           fi

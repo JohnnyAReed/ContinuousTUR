@@ -10,3 +10,7 @@ rev = "v2.1.0"
 [[lean_lib]]
 name = "ContinuousTUR"
 globs = ["ContinuousTUR.+", "ContinuousTUR"]
+
+[[lean_lib]]
+name = "ContinuousTURAudit"
+globs = ["ContinuousTURAudit.+"]
