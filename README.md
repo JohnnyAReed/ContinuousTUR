@@ -23,3 +23,14 @@ lake exe cache get
 lake build ContinuousTUR
 lake env lean ContinuousTUR/AxiomAudit.lean
 ```
+
+## Audit Architecture &amp; Scope
+
+This repository uses a two-layer verification structure:
+
+1. **Palomar `Comparator` Surface (`ContinuousTURAudit/`):** `Challenge.lean` imports only `Mathlib` (with `sorry` on the six compared target theorems) and `Solution.lean` discharges them from `ContinuousTUR` using only `[propext, Quot.sound, Classical.choice]`, configured via `ContinuousTURAudit/comparator.json` and `formalization.yaml`.
+2. **Full Stochastic Calculus Layer (`ContinuousTUR/`):** 26 exported theorems built on `Mathlib`, `BrownianMotion`, and `formal-mathfin` (`v2.1.0`), verified `sorry`-free at build time by `ContinuousTUR/AxiomAudit.lean` and `scripts/negative_control.sh`.
+
+### Scope &amp; Limitations
+- **Bounded-drift Girsanov:** `girsanov_bounded_adapted_brownian` and `girsanov_bounded_predictable_brownian` inherit `formal-mathfin`'s bounded predictable drift assumption.
+- **1D Unconditional NESS Witnesses:** `constantDriftRingNESS` (with exact TUR saturation `ring_ness_tur_saturation`) and `nonlinearRingNESS` solve the 1D periodic Fokker–Planck equation unconditionally; general multi-dimensional NESS existence (`fokker_planck_ness_exists`) and steady-state linear response (`stratonovich_linear_response_from_ness`) remain isolated in `Frontier.lean` with `sorry`.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using these metadata."
+title: "ContinuousTUR: Machine-Checked Continuous-Time Stratonovich TUR and Cantelli Dissipation Floor in Lean 4"
+authors:
+ - family-names: "Reed"
+ given-names: "Johnny"
+repository-code: "https://github.com/JohnnyAReed/ContinuousTUR"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-11
