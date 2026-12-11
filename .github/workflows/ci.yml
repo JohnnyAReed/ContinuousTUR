@@ -27,7 +27,7 @@ jobs:
 
       - name: Check no sorry in core library
         run: |
-          if grep -rn "sorry" ContinuousTUR.lean ContinuousTUR/; then
+          if grep -rnE "\bsorry\b" ContinuousTUR.lean ContinuousTUR/; then
             echo "Found sorry in ContinuousTUR!"
             exit 1
           fi
