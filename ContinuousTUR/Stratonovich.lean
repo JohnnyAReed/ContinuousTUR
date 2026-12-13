@@ -1,6 +1,8 @@
-import MathFin.Probability.Brownian.Ito.ItoFormulaItoProcess
-import MathFin.Probability.Brownian.Ito.ItoDriftExpectation
-import Mathlib.Tactic
+module
+
+public import MathFin.Probability.Brownian.Ito.ItoFormulaItoProcess
+public import MathFin.Probability.Brownian.Ito.ItoDriftExpectation
+public import Mathlib.Tactic
 
 /-!
 # Stratonovich–Itô Conversion and Quadratic Covariation
@@ -33,23 +35,23 @@ open MathFin.ItoIntegralCLM MathFin.ItoIsometryAdapted
 open scoped NNReal
 
 /-- Discrete non-anticipating Itô sum `∑_{k=0}^{N-1} w(k) * (X(k+1) - X(k))`. -/
-noncomputable def itoLeftSum (N : ℕ) (w X : ℕ → ℝ) : ℝ :=
+@[expose] public noncomputable def itoLeftSum (N : ℕ) (w X : ℕ → ℝ) : ℝ :=
   ∑ k ∈ Finset.range N, w k * (X (k + 1) - X k)
 
 /-- Discrete Stratonovich midpoint sum
 `∑_{k=0}^{N-1} ((w(k) + w(k+1)) / 2) * (X(k+1) - X(k))`. -/
-noncomputable def stratonovichMidpointSum (N : ℕ) (w X : ℕ → ℝ) : ℝ :=
+@[expose] public noncomputable def stratonovichMidpointSum (N : ℕ) (w X : ℕ → ℝ) : ℝ :=
   ∑ k ∈ Finset.range N, ((w k + w (k + 1)) / 2) * (X (k + 1) - X k)
 
 /-- Discrete quadratic covariation sum `∑_{k=0}^{N-1} (w(k+1) - w(k)) * (X(k+1) - X(k))`. -/
-noncomputable def discreteCovariationSum (N : ℕ) (w X : ℕ → ℝ) : ℝ :=
+@[expose] public noncomputable def discreteCovariationSum (N : ℕ) (w X : ℕ → ℝ) : ℝ :=
   ∑ k ∈ Finset.range N, (w (k + 1) - w k) * (X (k + 1) - X k)
 
 /-- **Discrete Stratonovich–Itô Conversion Identity.**
 For any discrete path `X` and weight `w`, the Stratonovich midpoint sum equals
 the Itô left-endpoint sum plus half the quadratic covariation:
 `∑ ((w_{k+1} + w_k)/2) ΔX_k = ∑ w_k ΔX_k + ½ ∑ Δw_k ΔX_k`. -/
-theorem stratonovich_midpoint_eq_ito_add_half_covariation (N : ℕ) (w X : ℕ → ℝ) :
+public theorem stratonovich_midpoint_eq_ito_add_half_covariation (N : ℕ) (w X : ℕ → ℝ) :
     stratonovichMidpointSum N w X =
       itoLeftSum N w X + (1 / 2 : ℝ) * discreteCovariationSum N w X := by
   unfold stratonovichMidpointSum itoLeftSum discreteCovariationSum
@@ -64,7 +66,7 @@ an `L²` Itô integrand `gfx =ᵐ σ * g(X_s)` such that `μ`-almost surely:
 `G(X_T) - G(X_0) = ∫₀ᵀ σ g(X_s) dB_s + ∫₀ᵀ (g(X_s) b + ½ g'(X_s) σ²) ds`.
 That is, the Stratonovich integral `∫₀ᵀ g(X_s) ∘ dX_s` equals the Itô integral
 `∫₀ᵀ g(X_s) dX_s` plus the quadratic covariation drift `½ σ² ∫₀ᵀ g'(X_s) ds`. -/
-theorem stratonovich_chain_rule_itoProcess
+public theorem stratonovich_chain_rule_itoProcess
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ)
     (hBmeas : ∀ t, Measurable (B t)) (hBcont : ∀ ω, Continuous fun s : ℝ≥0 ↦ B s ω)
@@ -92,7 +94,7 @@ theorem stratonovich_chain_rule_itoProcess
 Under bounded-derivative hypotheses on `g`, `gp`, `gpp`, the expectation of
 the Stratonovich current `G(X_T) - G(X_0)` equals the time-integrated expected
 Stratonovich drift `∫₀ᵀ 𝔼[g(X_s) b + ½ g'(X_s) σ²] ds`. -/
-theorem stratonovich_expectation_identity
+public theorem stratonovich_expectation_identity
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ)
     (hBmeas : ∀ t, Measurable (B t)) (hBcont : ∀ ω, Continuous fun s : ℝ≥0 ↦ B s ω)

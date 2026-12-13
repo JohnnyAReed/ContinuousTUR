@@ -1,7 +1,9 @@
-import ContinuousTUR.Stratonovich
-import ContinuousTUR.GirsanovFisher
-import ContinuousTUR.FokkerPlanckNESS
-import ContinuousTUR.Cantelli
+module
+
+public import ContinuousTUR.Stratonovich
+public import ContinuousTUR.GirsanovFisher
+public import ContinuousTUR.FokkerPlanckNESS
+public import ContinuousTUR.Cantelli
 
 /-!
 # Main Theorems: Continuous Stratonovich TUR and Cantelli Dissipation Floor
@@ -36,7 +38,7 @@ virtual perturbation satisfying:
 * Fisher information bound `0 < ∫ S² dμ ≤ ½ σ_dot * τ`, and
 * Linear-response scaling `|∫ J * S dμ| ≥ |∫ J dμ|`.
 Then `2 / (σ_dot * τ) ≤ (∫ (J - 𝔼[J])² dμ) / (∫ J dμ)²`. -/
-theorem continuous_stratonovich_tur_of_score
+public theorem continuous_stratonovich_tur_of_score
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (τ : ℝ≥0) (gfx : Lp ℝ 2 (trimMeasure (μ := μ) τ hBmeas))
@@ -74,7 +76,7 @@ theorem continuous_stratonovich_tur_of_score
 When the system is not initialized in a steady state, replacing `∫ J dμ` in the
 linear-response identity by `τ * j_inst` (final-time instantaneous current)
 yields `2 / (σ_dot * τ) ≤ Var(J) / (τ * j_inst)²`. -/
-theorem continuous_stratonovich_tur_arbitrary_init
+public theorem continuous_stratonovich_tur_arbitrary_init
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (τ : ℝ≥0) (gfx : Lp ℝ 2 (trimMeasure (μ := μ) τ hBmeas))
@@ -112,7 +114,7 @@ Couples `continuous_stratonovich_tur_of_score` with `cantelli_nonpos_le`:
 if the retention current `J` has positive mean `0 < 𝔼[J]` and satisfies the
 Cantelli tolerance `V / (V + 𝔼[J]²) ≤ η` with `0 < η < 1`, then
 `μ.real {ω | J ω ≤ 0} ≤ η` and `2 * (1 - η) / (τ * η) ≤ σ_dot`. -/
-theorem stratonovich_tur_cantelli_floor
+public theorem stratonovich_tur_cantelli_floor
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (τ : ℝ≥0) (gfx : Lp ℝ 2 (trimMeasure (μ := μ) τ hBmeas))
@@ -158,7 +160,7 @@ For the driven diffusion `X_t = X_0 + v t + √(2D) B_t` on `constantDriftRingNE
 the empirical displacement current `J(ω) = X_T(ω) - X_0(ω) = v T + √(2D) (B_T ω - B_0 ω)`
 has mean `v T`, variance `2 D T`, and **saturates** the continuous Stratonovich TUR
 with equality: `2 / (σ_dot * T) = Var(J) / 𝔼[J]²` where `σ_dot = v² / D`. -/
-theorem ring_ness_tur_saturation
+public theorem ring_ness_tur_saturation
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (L D v : ℝ) (hL : 0 < L) (hD : 0 < D) (hv : v ≠ 0)

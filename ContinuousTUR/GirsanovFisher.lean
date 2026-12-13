@@ -1,10 +1,12 @@
-import MathFin.Probability.Brownian.Girsanov.GirsanovFiltered
-import MathFin.Probability.Brownian.Girsanov.GirsanovAdaptedTheta
-import MathFin.Probability.Brownian.Ito.ItoDriftExpectation
-import MathFin.Probability.Brownian.Ito.ItoIntegralProcessGeneral
-import MathFin.Probability.Brownian.Ito.ItoIntegralCovariation
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic
+module
+
+public import MathFin.Probability.Brownian.Girsanov.GirsanovFiltered
+public import MathFin.Probability.Brownian.Girsanov.GirsanovAdaptedTheta
+public import MathFin.Probability.Brownian.Ito.ItoDriftExpectation
+public import MathFin.Probability.Brownian.Ito.ItoIntegralProcessGeneral
+public import MathFin.Probability.Brownian.Ito.ItoIntegralCovariation
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Tactic
 
 /-!
 # Path-Space Girsanov Perturbations, Fisher Information, and Cramér–Rao
@@ -46,7 +48,7 @@ open scoped NNReal ENNReal
 For a bounded, adapted, path-continuous drift `θ`, the drift-corrected process
 `BthetaCont B θ` is `IsBrownianOn` `[0, T]` under the Girsanov measure
 `Q = μ.withDensity (fun ω ↦ ENNReal.ofReal (contDoleansExp ...))`. -/
-theorem girsanov_bounded_adapted_brownian
+public theorem girsanov_bounded_adapted_brownian
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     {θ : ℝ≥0 → Ω → ℝ}
@@ -63,7 +65,7 @@ theorem girsanov_bounded_adapted_brownian
 If `B` has `μ`-a.e. continuous paths and `θ` is bounded and strongly predictable,
 then under `Q = μ.withDensity (ENNReal.ofReal ∘ ZTpred ...)`, `BthetaPred` is
 a genuine continuous `Q`-Brownian motion (`IsBrownianReal`). -/
-theorem girsanov_bounded_predictable_brownian
+public theorem girsanov_bounded_predictable_brownian
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (hcont : ∀ᵐ ω ∂μ, Continuous fun t ↦ B t ω)
@@ -75,7 +77,7 @@ theorem girsanov_bounded_predictable_brownian
   Btheta_isBrownianReal_predictable_of_bdd hB hBmeas hcont hpred hbdd T
 
 /-- **Path-space relative entropy non-negativity (Gibbs' inequality for RN densities).** -/
-theorem path_kl_nonneg_of_unit_density
+public theorem path_kl_nonneg_of_unit_density
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {Z : Ω → ℝ} (hZ_pos : ∀ᵐ ω ∂μ, 0 < Z ω)
     (hZ_int : Integrable Z μ) (hZ_one : ∫ ω, Z ω ∂μ = 1)
@@ -99,7 +101,7 @@ theorem path_kl_nonneg_of_unit_density
 For any observable `J` and zero-mean score `S` with finite second moments and
 `0 < ∫ ω, S ω ^ 2 ∂μ`:
 `(∫ ω, J ω * S ω ∂μ) ^ 2 / (∫ ω, S ω ^ 2 ∂μ) ≤ ∫ ω, (J ω - ∫ ω', J ω' ∂μ) ^ 2 ∂μ`. -/
-theorem cramer_rao_of_zero_mean_score
+public theorem cramer_rao_of_zero_mean_score
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {J S : Ω → ℝ}
     (hJ : MemLp J 2 μ) (hS : MemLp S 2 μ)
@@ -150,7 +152,7 @@ theorem cramer_rao_of_zero_mean_score
 /-- **Itô Integral Score Has Mean Zero.**
 Every `L²` Itô integral `itoIntegralCLM hB T hBmeas gfx` has zero expectation
 under `μ`, making it a valid path-space score function. -/
-theorem ito_score_mean_zero
+public theorem ito_score_mean_zero
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (T : ℝ≥0) (gfx : Lp ℝ 2 (trimMeasure (μ := μ) T hBmeas)) :
@@ -160,7 +162,7 @@ theorem ito_score_mean_zero
 /-- **Itô-Isometry Fisher Information Identity.**
 The Fisher information `∫ ω, (itoIntegralCLM hB T hBmeas gfx) ω ^ 2 ∂μ` of any
 `L²` Itô score equals the squared `L²(trimMeasure T)` norm `‖gfx‖ ^ 2`. -/
-theorem ito_score_fisher_eq_norm_sq
+public theorem ito_score_fisher_eq_norm_sq
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (T : ℝ≥0) (gfx : Lp ℝ 2 (trimMeasure (μ := μ) T hBmeas)) :
@@ -170,7 +172,7 @@ theorem ito_score_fisher_eq_norm_sq
 /-- **Fisher Information Upper Bound from Score Integrand Norm.**
 If `‖gfx‖ ^ 2 ≤ (1 / 2 : ℝ) * σ_dot * (τ : ℝ)`, then the path-space Fisher
 information satisfies `∫ S² dμ ≤ ½ σ_dot * τ`. -/
-theorem ito_score_fisher_le_of_norm_sq
+public theorem ito_score_fisher_le_of_norm_sq
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (τ : ℝ≥0) (gfx : Lp ℝ 2 (trimMeasure (μ := μ) τ hBmeas))
@@ -184,7 +186,7 @@ For any `L²(μ)` path observable `J` and any `L²` Itô score
 `S = itoIntegralCLM hB T hBmeas gfx` with positive Fisher information
 `F = ∫ ω, S ω ^ 2 ∂μ > 0`, the squared response sensitivity `(𝔼[J S])²`
 satisfies `(𝔼[J S])² / F ≤ ∫ (J - 𝔼[J])² dμ`. -/
-theorem girsanov_cramer_rao_ito_score
+public theorem girsanov_cramer_rao_ito_score
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t))
     (T : ℝ≥0) (gfx : Lp ℝ 2 (trimMeasure (μ := μ) T hBmeas))

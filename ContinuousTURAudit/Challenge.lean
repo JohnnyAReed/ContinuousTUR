@@ -1,10 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Probability.Moments.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Probability.Moments.Basic
+public import Mathlib.Tactic
 
 /-!
 # Palomar Challenge: Continuous-Time TUR, Cantelli Floor, and Periodic Ring NESS
@@ -23,7 +25,7 @@ namespace ContinuousTURAudit
 open MeasureTheory ProbabilityTheory
 
 /-- **One-Sided Cantelli Inequality (Centered Tail Form).** -/
-theorem cantelli_tail_bound
+public theorem cantelli_tail_bound
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : Ω → ℝ} (hX : Measurable X)
     (hInt1 : Integrable X μ) (hInt2 : Integrable (fun ω ↦ X ω ^ 2) μ)
@@ -34,7 +36,7 @@ theorem cantelli_tail_bound
   sorry
 
 /-- **One-Sided Cantelli Non-Positivity Bound.** -/
-theorem cantelli_nonpos_le
+public theorem cantelli_nonpos_le
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : Ω → ℝ} (hX : Measurable X)
     (hInt1 : Integrable X μ) (hInt2 : Integrable (fun ω ↦ X ω ^ 2) μ)
@@ -45,7 +47,7 @@ theorem cantelli_nonpos_le
   sorry
 
 /-- **Path-Space Relative Entropy Non-Negativity (Gibbs' Inequality).** -/
-theorem path_kl_nonneg_of_unit_density
+public theorem path_kl_nonneg_of_unit_density
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {Z : Ω → ℝ} (hZ_pos : ∀ᵐ ω ∂μ, 0 < Z ω)
     (hZ_int : Integrable Z μ) (hZ_one : ∫ ω, Z ω ∂μ = 1)
@@ -54,7 +56,7 @@ theorem path_kl_nonneg_of_unit_density
   sorry
 
 /-- **Abstract Path-Space Cramér–Rao Inequality.** -/
-theorem cramer_rao_of_zero_mean_score
+public theorem cramer_rao_of_zero_mean_score
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {J S : Ω → ℝ}
     (hJ : MemLp J 2 μ) (hS : MemLp S 2 μ)
@@ -69,7 +71,7 @@ For any current `J ∈ L²(μ)` with `0 < 𝔼[J]`, any zero-mean score `S ∈ L
 with `0 < 𝔼[S²] ≤ ½ σ_dot * τ`, linear-response bound `|𝔼[J]| ≤ |𝔼[J S]|`,
 and Cantelli tolerance `Var(J) / (Var(J) + 𝔼[J]²) ≤ η` (`0 < η < 1`),
 `μ.real {ω | J ω ≤ 0} ≤ η` and `2 * (1 - η) / (τ * η) ≤ σ_dot`. -/
-theorem abstract_tur_cantelli_floor
+public theorem abstract_tur_cantelli_floor
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {J S : Ω → ℝ} (hJ_meas : Measurable J) (hJ : MemLp J 2 μ) (hS : MemLp S 2 μ)
     (hS_mean : ∫ ω, S ω ∂μ = 0)
@@ -85,28 +87,28 @@ theorem abstract_tur_cantelli_floor
   sorry
 
 /-- Integrating-factor potential `Φ(x) = (1/D) ∫₀ˣ f(y) dy`. -/
-noncomputable def ringPotential (D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+@[expose] public noncomputable def ringPotential (D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   (1 / D) * ∫ y in (0 : ℝ)..x, f y
 
 /-- Integrating-factor antiderivative `A(x) = ∫₀ˣ exp(-Φ(y)) dy`. -/
-noncomputable def ringInvExpIntegral (D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+@[expose] public noncomputable def ringInvExpIntegral (D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   ∫ y in (0 : ℝ)..x, Real.exp (-ringPotential D f y)
 
 /-- Unnormalized periodic steady-state density on `[0, L]`. -/
-noncomputable def nonlinearRingDensityRaw (L D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+@[expose] public noncomputable def nonlinearRingDensityRaw (L D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   Real.exp (ringPotential D f x) *
     (Real.exp (ringPotential D f L) -
       ((Real.exp (ringPotential D f L) - 1) / ringInvExpIntegral D f L) *
         ringInvExpIntegral D f x)
 
 /-- Normalization constant `Z = ∫₀ᴸ q(x) dx`. -/
-noncomputable def nonlinearRingNorm (L D : ℝ) (f : ℝ → ℝ) : ℝ :=
+@[expose] public noncomputable def nonlinearRingNorm (L D : ℝ) (f : ℝ → ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..L, nonlinearRingDensityRaw L D f x
 
 /-- **Periodic Boundary Condition of the 1D Nonlinear Ring NESS.**
 For any circumference `L > 0`, diffusivity `D > 0`, and continuous drift `f`,
 the normalized stationary Fokker–Planck density satisfies `p(0) = p(L)`. -/
-theorem nonlinearRing_periodic_density (L D : ℝ) (hL : 0 < L) (hD : 0 < D)
+public theorem nonlinearRing_periodic_density (L D : ℝ) (hL : 0 < L) (hD : 0 < D)
     (f : ℝ → ℝ) (hf : Continuous f) :
     nonlinearRingDensityRaw L D f 0 / nonlinearRingNorm L D f =
       nonlinearRingDensityRaw L D f L / nonlinearRingNorm L D f := by

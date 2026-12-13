@@ -1,15 +1,17 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic
 
 /-!
 # Stationary Fokker–Planck NESS Package and 1D Nonlinear Ring Solution
 
 Formalizes the stationary 1D Fokker–Planck non-equilibrium steady state (NESS)
-structure (`FokkerPlanckNESS1D`) on `[0, L]` together with two **unconditional,
+public structure (`FokkerPlanckNESS1D`) on `[0, L]` together with two **unconditional,
 explicitly solved instances**:
 
 1. `constantDriftRingNESS`: driven particle on a ring with constant drift `v`
@@ -40,7 +42,7 @@ open MeasureTheory
 Models an overdamped 1D diffusion `dX_t = f(X_t) dt + √(2D) dB_t` on `[0, L]`
 with stationary density `p > 0` on `[0, L]`, probability current
 `J_ss = f p - D p'`, and stationarity condition `∂_x J_ss = 0`. -/
-structure FokkerPlanckNESS1D where
+public structure FokkerPlanckNESS1D where
   L : ℝ
   hL : 0 < L
   D : ℝ
@@ -56,21 +58,21 @@ structure FokkerPlanckNESS1D where
 namespace FokkerPlanckNESS1D
 
 /-- Stationary probability current `J_ss(x) = f(x) p(x) - D p'(x)`. -/
-def current (N : FokkerPlanckNESS1D) (x : ℝ) : ℝ :=
+@[expose] public def current (N : FokkerPlanckNESS1D) (x : ℝ) : ℝ :=
   N.f x * N.p x - N.D * N.p' x
 
 /-- Local thermodynamic velocity `v_ss(x) = J_ss(x) / p(x)`. -/
-noncomputable def meanVelocity (N : FokkerPlanckNESS1D) (x : ℝ) : ℝ :=
+@[expose] public noncomputable def meanVelocity (N : FokkerPlanckNESS1D) (x : ℝ) : ℝ :=
   N.current x / N.p x
 
 /-- Steady-state entropy production rate
 `σ_dot = ∫₀ᴸ (J_ss(x))² / (D p(x)) dx`. -/
-noncomputable def entropyProdRate (N : FokkerPlanckNESS1D) : ℝ :=
+@[expose] public noncomputable def entropyProdRate (N : FokkerPlanckNESS1D) : ℝ :=
   ∫ x in (0 : ℝ)..N.L, (N.current x) ^ 2 / (N.D * N.p x)
 
 /-- **Zero Divergence Implies Constant Stationary Current.**
 In 1D, `∂_x J_ss = 0` everywhere implies `J_ss(x) = J_ss(0)` for all `x`. -/
-theorem current_const (N : FokkerPlanckNESS1D) (x : ℝ) :
+public theorem current_const (N : FokkerPlanckNESS1D) (x : ℝ) :
     N.current x = N.current 0 := by
   have hftc : ∫ _y in (0 : ℝ)..x, (0 : ℝ) = N.current x - N.current 0 :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -79,7 +81,7 @@ theorem current_const (N : FokkerPlanckNESS1D) (x : ℝ) :
   linarith
 
 /-- **Second Law at NESS: Non-Negative Entropy Production Rate.** -/
-theorem entropyProdRate_nonneg (N : FokkerPlanckNESS1D) :
+public theorem entropyProdRate_nonneg (N : FokkerPlanckNESS1D) :
     0 ≤ N.entropyProdRate := by
   unfold entropyProdRate
   refine intervalIntegral.integral_nonneg N.hL.le fun x hx ↦ ?_
@@ -91,7 +93,7 @@ end FokkerPlanckNESS1D
 For circumference `L > 0`, constant drift `v`, and diffusivity `D > 0`, the
 uniform density `p(x) = 1 / L` is an exact stationary solution of the
 Fokker–Planck equation with `J_ss = v / L`. -/
-noncomputable def constantDriftRingNESS (L D v : ℝ) (hL : 0 < L) (hD : 0 < D) :
+@[expose] public noncomputable def constantDriftRingNESS (L D v : ℝ) (hL : 0 < L) (hD : 0 < D) :
     FokkerPlanckNESS1D where
   L := L
   hL := hL
@@ -113,7 +115,7 @@ noncomputable def constantDriftRingNESS (L D v : ℝ) (hL : 0 < L) (hD : 0 < D) 
 
 /-- **Exact Entropy Production Rate of the Constant-Drift Ring NESS.**
 `σ_dot = v² / D`. -/
-theorem constantDriftRingNESS_entropyProdRate (L D v : ℝ) (hL : 0 < L) (hD : 0 < D) :
+public theorem constantDriftRingNESS_entropyProdRate (L D v : ℝ) (hL : 0 < L) (hD : 0 < D) :
     (constantDriftRingNESS L D v hL hD).entropyProdRate = v ^ 2 / D := by
   unfold FokkerPlanckNESS1D.entropyProdRate FokkerPlanckNESS1D.current constantDriftRingNESS
   dsimp
@@ -131,7 +133,7 @@ theorem constantDriftRingNESS_entropyProdRate (L D v : ℝ) (hL : 0 < L) (hD : 0
   field_simp [hL_ne, hD_ne]
 
 /-- **Strict Positivity of Ring NESS Entropy Production (`v ≠ 0`).** -/
-theorem constantDriftRingNESS_entropyProdRate_pos
+public theorem constantDriftRingNESS_entropyProdRate_pos
     (L D v : ℝ) (hL : 0 < L) (hD : 0 < D) (hv : v ≠ 0) :
     0 < (constantDriftRingNESS L D v hL hD).entropyProdRate := by
   rw [constantDriftRingNESS_entropyProdRate L D v hL hD]
@@ -142,11 +144,11 @@ theorem constantDriftRingNESS_entropyProdRate_pos
 section NonlinearRing
 
 /-- Integrating-factor potential `Φ(x) = (1 / D) ∫₀ˣ f(y) dy`. -/
-noncomputable def ringPotential (D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+@[expose] public noncomputable def ringPotential (D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   (1 / D) * ∫ y in (0 : ℝ)..x, f y
 
 /-- Derivative of `ringPotential`: `Φ'(x) = (1 / D) f(x)`. -/
-theorem ringPotential_hasDerivAt (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f) (x : ℝ) :
+public theorem ringPotential_hasDerivAt (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f) (x : ℝ) :
     HasDerivAt (ringPotential D f) ((1 / D) * f x) x := by
   unfold ringPotential
   have hF : HasDerivAt (fun t ↦ ∫ y in (0 : ℝ)..t, f y) (f x) x :=
@@ -155,16 +157,16 @@ theorem ringPotential_hasDerivAt (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f)
   exact hF.const_mul (1 / D)
 
 /-- Continuity of `ringPotential`. -/
-theorem ringPotential_continuous (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f) :
+public theorem ringPotential_continuous (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f) :
     Continuous (ringPotential D f) :=
   continuous_iff_continuousAt.mpr fun x ↦ (ringPotential_hasDerivAt D hf x).continuousAt
 
 /-- Integrating-factor antiderivative `A(x) = ∫₀ˣ exp(-Φ(y)) dy`. -/
-noncomputable def ringInvExpIntegral (D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+@[expose] public noncomputable def ringInvExpIntegral (D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   ∫ y in (0 : ℝ)..x, Real.exp (-ringPotential D f y)
 
 /-- Derivative of `ringInvExpIntegral`: `A'(x) = exp(-Φ(x))`. -/
-theorem ringInvExpIntegral_hasDerivAt (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f) (x : ℝ) :
+public theorem ringInvExpIntegral_hasDerivAt (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f) (x : ℝ) :
     HasDerivAt (ringInvExpIntegral D f) (Real.exp (-ringPotential D f x)) x := by
   unfold ringInvExpIntegral
   have hg : Continuous (fun y ↦ Real.exp (-ringPotential D f y)) :=
@@ -173,12 +175,12 @@ theorem ringInvExpIntegral_hasDerivAt (D : ℝ) {f : ℝ → ℝ} (hf : Continuo
     (hg.intervalIntegrable 0 x) (hg.stronglyMeasurableAtFilter volume (nhds x)) hg.continuousAt
 
 /-- Continuity of `ringInvExpIntegral`. -/
-theorem ringInvExpIntegral_continuous (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f) :
+public theorem ringInvExpIntegral_continuous (D : ℝ) {f : ℝ → ℝ} (hf : Continuous f) :
     Continuous (ringInvExpIntegral D f) :=
   continuous_iff_continuousAt.mpr fun x ↦ (ringInvExpIntegral_hasDerivAt D hf x).continuousAt
 
 /-- Strict positivity of `A(L) = ∫₀ᴸ exp(-Φ(y)) dy` for `L > 0`. -/
-theorem ringInvExpIntegral_pos {L D : ℝ} (hL : 0 < L) {f : ℝ → ℝ} (hf : Continuous f) :
+public theorem ringInvExpIntegral_pos {L D : ℝ} (hL : 0 < L) {f : ℝ → ℝ} (hf : Continuous f) :
     0 < ringInvExpIntegral D f L := by
   unfold ringInvExpIntegral
   have hg : Continuous (fun y ↦ Real.exp (-ringPotential D f y)) :=
@@ -190,7 +192,7 @@ theorem ringInvExpIntegral_pos {L D : ℝ} (hL : 0 < L) {f : ℝ → ℝ} (hf : 
 
 /-- Unnormalized periodic steady-state ansatz on `[0, L]`:
 `q(x) = exp(Φ(x)) * (exp(Φ(L)) - ((exp(Φ(L)) - 1) / A(L)) * A(x))`. -/
-noncomputable def nonlinearRingDensityRaw (L D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+@[expose] public noncomputable def nonlinearRingDensityRaw (L D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   Real.exp (ringPotential D f x) *
     (Real.exp (ringPotential D f L) -
       ((Real.exp (ringPotential D f L) - 1) / ringInvExpIntegral D f L) *
@@ -198,11 +200,11 @@ noncomputable def nonlinearRingDensityRaw (L D : ℝ) (f : ℝ → ℝ) (x : ℝ
 
 /-- Derivative of `nonlinearRingDensityRaw`:
 `q'(x) = (f(x) q(x) - D (exp(Φ(L)) - 1) / A(L)) / D`. -/
-noncomputable def nonlinearRingDensityRawDeriv (L D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+@[expose] public noncomputable def nonlinearRingDensityRawDeriv (L D : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   (f x * nonlinearRingDensityRaw L D f x -
     D * ((Real.exp (ringPotential D f L) - 1) / ringInvExpIntegral D f L)) / D
 
-theorem nonlinearRingDensityRaw_hasDerivAt (L D : ℝ) (hD : 0 < D)
+public theorem nonlinearRingDensityRaw_hasDerivAt (L D : ℝ) (hD : 0 < D)
     {f : ℝ → ℝ} (hf : Continuous f) (x : ℝ) :
     HasDerivAt (nonlinearRingDensityRaw L D f)
       (nonlinearRingDensityRawDeriv L D f x) x := by
@@ -227,13 +229,13 @@ theorem nonlinearRingDensityRaw_hasDerivAt (L D : ℝ) (hD : 0 < D)
   have hcancel' : Real.exp (ringPotential D f x) * Real.exp (-ringPotential D f x) = 1 := hcancel
   linear_combination D * ((Real.exp (ringPotential D f L) - 1) / ringInvExpIntegral D f L) * hcancel'
 
-theorem nonlinearRingDensityRaw_continuous (L D : ℝ) (hD : 0 < D)
+public theorem nonlinearRingDensityRaw_continuous (L D : ℝ) (hD : 0 < D)
     {f : ℝ → ℝ} (hf : Continuous f) :
     Continuous (nonlinearRingDensityRaw L D f) :=
   continuous_iff_continuousAt.mpr fun x ↦
     (nonlinearRingDensityRaw_hasDerivAt L D hD hf x).continuousAt
 
-theorem nonlinearRingDensityRaw_pos {L D : ℝ} (hL : 0 < L)
+public theorem nonlinearRingDensityRaw_pos {L D : ℝ} (hL : 0 < L)
     {f : ℝ → ℝ} (hf : Continuous f) {x : ℝ} (hx : x ∈ Set.Icc 0 L) :
     0 < nonlinearRingDensityRaw L D f x := by
   unfold nonlinearRingDensityRaw
@@ -274,10 +276,10 @@ theorem nonlinearRingDensityRaw_pos {L D : ℝ} (hL : 0 < L)
   exact mul_pos (Real.exp_pos _) h_bracket
 
 /-- Normalization constant `Z = ∫₀ᴸ q(x) dx > 0`. -/
-noncomputable def nonlinearRingNorm (L D : ℝ) (f : ℝ → ℝ) : ℝ :=
+@[expose] public noncomputable def nonlinearRingNorm (L D : ℝ) (f : ℝ → ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..L, nonlinearRingDensityRaw L D f x
 
-theorem nonlinearRingNorm_pos {L D : ℝ} (hL : 0 < L) (hD : 0 < D)
+public theorem nonlinearRingNorm_pos {L D : ℝ} (hL : 0 < L) (hD : 0 < D)
     {f : ℝ → ℝ} (hf : Continuous f) :
     0 < nonlinearRingNorm L D f := by
   unfold nonlinearRingNorm
@@ -291,7 +293,7 @@ theorem nonlinearRingNorm_pos {L D : ℝ} (hL : 0 < L) (hD : 0 < D)
 For any circumference `L > 0`, diffusivity `D > 0`, and **arbitrary continuous**
 drift `f : ℝ → ℝ`, constructs the exact stationary Fokker–Planck solution
 `p(x) = q(x) / Z` via the integrating factor `Φ(x) = (1/D) ∫₀ˣ f(y) dy`. -/
-noncomputable def nonlinearRingNESS (L D : ℝ) (hL : 0 < L) (hD : 0 < D)
+@[expose] public noncomputable def nonlinearRingNESS (L D : ℝ) (hL : 0 < L) (hD : 0 < D)
     (f : ℝ → ℝ) (hf : Continuous f) : FokkerPlanckNESS1D where
   L := L
   hL := hL
@@ -324,7 +326,7 @@ noncomputable def nonlinearRingNESS (L D : ℝ) (hL : 0 < L) (hD : 0 < D)
 
 /-- **Periodic Boundary Condition of `nonlinearRingNESS`.**
 Proves `p(0) = p(L)` for any continuous drift `f`. -/
-theorem nonlinearRingNESS_periodic (L D : ℝ) (hL : 0 < L) (hD : 0 < D)
+public theorem nonlinearRingNESS_periodic (L D : ℝ) (hL : 0 < L) (hD : 0 < D)
     (f : ℝ → ℝ) (hf : Continuous f) :
     (nonlinearRingNESS L D hL hD f hf).p 0 = (nonlinearRingNESS L D hL hD f hf).p L := by
   unfold nonlinearRingNESS nonlinearRingDensityRaw

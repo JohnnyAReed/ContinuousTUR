@@ -1,4 +1,6 @@
-import Mathlib.Probability.Moments.Basic
+module
+
+public import Mathlib.Probability.Moments.Basic
 
 /-!
 # Cantelli's One-Sided Inequality
@@ -20,7 +22,7 @@ open MeasureTheory
 For a measurable random variable `X` with finite mean `m` and finite second moment,
 and any `a > 0`, the lower tail probability satisfies
 `μ.real {ω | X ω - m ≤ -a} ≤ v / (v + a ^ 2)` where `v = ∫ ω, (X ω - m) ^ 2 ∂μ`. -/
-theorem cantelli_tail_bound
+public theorem cantelli_tail_bound
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : Ω → ℝ} (hX : Measurable X)
     (hInt1 : Integrable X μ) (hInt2 : Integrable (fun ω ↦ X ω ^ 2) μ)
@@ -101,7 +103,7 @@ theorem cantelli_tail_bound
 /-- **Cantelli's Inequality at Zero.**
 If `X` has positive mean `m = ∫ ω, X ω ∂μ > 0` and finite second moment, then
 `μ.real {ω | X ω ≤ 0} ≤ v / (v + m ^ 2)`. -/
-theorem cantelli_nonpos_le
+public theorem cantelli_nonpos_le
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : Ω → ℝ} (hX : Measurable X)
     (hInt1 : Integrable X μ) (hInt2 : Integrable (fun ω ↦ X ω ^ 2) μ)

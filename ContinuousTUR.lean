@@ -1,8 +1,10 @@
-import ContinuousTUR.Cantelli
-import ContinuousTUR.Stratonovich
-import ContinuousTUR.GirsanovFisher
-import ContinuousTUR.FokkerPlanckNESS
-import ContinuousTUR.MainTheorem
+module
+
+public import ContinuousTUR.Cantelli
+public import ContinuousTUR.Stratonovich
+public import ContinuousTUR.GirsanovFisher
+public import ContinuousTUR.FokkerPlanckNESS
+public import ContinuousTUR.MainTheorem
 
 /-!
 # Continuous Stratonovich TUR in Lean 4

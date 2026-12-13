@@ -1,50 +1,42 @@
 version: v0.4
-
 project:
- name: "Continuous-Time Stratonovich TUR and Cantelli Dissipation Floor"
- description: &gt;
- Machine-checked Lean 4 formalization of the continuous-time Stratonovich
- Thermodynamic Uncertainty Relation (TUR) and Cantelli dissipation floor,
- built on Mathlib, BrownianMotion, and formal-mathfin (v2.1.0), with
- unconditional 1D periodic Fokker-Planck ring NESS witnesses. The
- ContinuousTURAudit Comparator surface verifies six core theorems
- (cantelli_tail_bound, cantelli_nonpos_le, path_kl_nonneg_of_unit_density,
- cramer_rao_of_zero_mean_score, abstract_tur_cantelli_floor, and
- nonlinearRing_periodic_density) under [propext, Quot.sound, Classical.choice].
- The full ContinuousTUR library exports 26 theorems audited by
- ContinuousTUR/AxiomAudit.lean (bounded-drift Girsanov and 1D ring NESS;
- multi-dimensional NESS existence and linear response remain in Frontier.lean).
- authors:
- - "Johnny Reed"
- responsible_maintainers:
- - "Johnny Reed"
- license: "Apache-2.0"
-
+  name: Continuous-Time Stratonovich TUR and Cantelli Dissipation Floor
+  description: Machine-checked Lean 4 formalization of the continuous-time Stratonovich Thermodynamic
+    Uncertainty Relation (TUR) and Cantelli dissipation floor, built on Mathlib, BrownianMotion, and formal-mathfin
+    (v2.1.0), with unconditional 1D periodic Fokker-Planck ring NESS witnesses. The ContinuousTURAudit
+    Comparator surface verifies six core theorems (cantelli_tail_bound, cantelli_nonpos_le, path_kl_nonneg_of_unit_density,
+    cramer_rao_of_zero_mean_score, abstract_tur_cantelli_floor, and nonlinearRing_periodic_density) under
+    [propext, Quot.sound, Classical.choice]. The full ContinuousTUR library exports 26 theorems audited
+    by ContinuousTUR/AxiomAudit.lean (bounded-drift Girsanov and 1D ring NESS; multi-dimensional NESS
+    existence and linear response remain in Frontier.lean).
+  authors:
+  - Johnny Reed
+  responsible_maintainers:
+  - Johnny Reed
+  license: Apache-2.0
 classification:
- arxiv:
- - "cond-mat.stat-mech"
- - "math.PR"
- - "math-ph"
-
+  arxiv:
+  - cond-mat.stat-mech
+  - math.PR
+  - math-ph
 automation:
- methods:
- - method: "agent"
- notes: "AI-assisted Lean 4 theorem proving and refactoring under human supervision"
- - method: "manual"
- notes: "Human statement design, scope verification, and build/axiom auditing"
-
+  methods:
+  - method: agent
+    notes: AI-assisted Lean 4 theorem proving and refactoring under human supervision
+  - method: manual
+    notes: Human statement design, scope verification, and build/axiom auditing
 review:
- status: "self-assessed"
- notes: "Verified sorry-free with lake build ContinuousTURAudit, AxiomAudit.lean, and scripts/negative_control.sh."
-
+  status: self-assessed
+  notes: Verified sorry-free with lake build ContinuousTURAudit, AxiomAudit.lean, and scripts/negative_control.sh.
 sources:
- - title: "Thermodynamic Uncertainty Relation for Biomolecular Processes"
- type: "paper"
- url: "https://doi.org/10.1103/PhysRevLett.114.158101"
- relationship: "formalizes"
- note: "Continuous-time TUR lower bound adapted to bounded-drift Girsanov path-space Cramér-Rao and paired with Cantelli tail bounds."
-
+- title: Thermodynamic Uncertainty Relation for Biomolecular Processes
+  type: paper
+  url: https://doi.org/10.1103/PhysRevLett.114.158101
+  relationship: formalizes
+  note: Continuous-time TUR lower bound adapted to bounded-drift Girsanov path-space Cramér-Rao and paired
+    with Cantelli tail bounds.
 related_formalizations:
- - id: "formal-applied-math/formal-mathfin@v2.1.0"
- relationship: "builds-on"
- note: "Provides Itô calculus, bounded-drift Girsanov theorem, and continuous-time stochastic process infrastructure."
+- id: formal-applied-math/formal-mathfin
+  relationship: builds-on
+  note: Provides Itô calculus, bounded-drift Girsanov theorem, and continuous-time stochastic process
+    infrastructure (v2.1.0).
