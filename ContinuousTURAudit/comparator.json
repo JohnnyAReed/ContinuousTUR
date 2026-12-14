@@ -2,6 +2,7 @@
   "challenge_module": "ContinuousTURAudit.Challenge",
   "solution_module": "ContinuousTURAudit.Solution",
   "theorem_names": [
+    "ContinuousTURAudit.predictable_le_prod",
     "ContinuousTURAudit.girsanov_cramer_rao_ito_score",
     "ContinuousTURAudit.continuous_stratonovich_tur_of_score",
     "ContinuousTURAudit.continuous_stratonovich_tur_arbitrary_init",
