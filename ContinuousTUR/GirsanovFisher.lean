@@ -6,7 +6,7 @@ public import MathFin.Probability.Brownian.Ito.ItoDriftExpectation
 public import MathFin.Probability.Brownian.Ito.ItoIntegralProcessGeneral
 public import MathFin.Probability.Brownian.Ito.ItoIntegralCovariation
 public import Mathlib.Probability.Moments.Variance
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 /-!
 # Path-Space Girsanov Perturbations, Fisher Information, and Cramér–Rao

@@ -2,12 +2,8 @@
   "challenge_module": "ContinuousTURAudit.Challenge",
   "solution_module": "ContinuousTURAudit.Solution",
   "theorem_names": [
-    "ContinuousTURAudit.cantelli_tail_bound",
-    "ContinuousTURAudit.cantelli_nonpos_le",
-    "ContinuousTURAudit.path_kl_nonneg_of_unit_density",
-    "ContinuousTURAudit.cramer_rao_of_zero_mean_score",
-    "ContinuousTURAudit.abstract_tur_cantelli_floor",
-    "ContinuousTURAudit.nonlinearRing_periodic_density"
+    "ContinuousTURAudit.nonlinearRing_ness_witness",
+    "ContinuousTURAudit.driven_ring_diffusion_tur_saturation_and_cantelli"
   ],
   "permitted_axioms": [
     "propext",

@@ -2,7 +2,7 @@ module
 
 public import MathFin.Probability.Brownian.Ito.ItoFormulaItoProcess
 public import MathFin.Probability.Brownian.Ito.ItoDriftExpectation
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 /-!
 # Stratonovich–Itô Conversion and Quadratic Covariation

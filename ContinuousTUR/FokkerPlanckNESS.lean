@@ -5,13 +5,13 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 /-!
 # Stationary Fokker–Planck NESS Package and 1D Nonlinear Ring Solution
 
 Formalizes the stationary 1D Fokker–Planck non-equilibrium steady state (NESS)
-public structure (`FokkerPlanckNESS1D`) on `[0, L]` together with two **unconditional,
+structure (`FokkerPlanckNESS1D`) on `[0, L]` together with two **unconditional,
 explicitly solved instances**:
 
 1. `constantDriftRingNESS`: driven particle on a ring with constant drift `v`
