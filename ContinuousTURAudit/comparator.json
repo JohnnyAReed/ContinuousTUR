@@ -2,8 +2,11 @@
   "challenge_module": "ContinuousTURAudit.Challenge",
   "solution_module": "ContinuousTURAudit.Solution",
   "theorem_names": [
-    "ContinuousTURAudit.nonlinearRing_ness_witness",
-    "ContinuousTURAudit.driven_ring_diffusion_tur_saturation_and_cantelli"
+    "ContinuousTURAudit.girsanov_cramer_rao_ito_score",
+    "ContinuousTURAudit.continuous_stratonovich_tur_of_score",
+    "ContinuousTURAudit.continuous_stratonovich_tur_arbitrary_init",
+    "ContinuousTURAudit.stratonovich_tur_cantelli_floor",
+    "ContinuousTURAudit.ring_ness_tur_saturation"
   ],
   "permitted_axioms": [
     "propext",
