@@ -13,7 +13,6 @@ Designed to advance formal stochastic thermodynamics beyond discrete Markov-jump
 | `ContinuousTUR/GirsanovFisher.lean` | `girsanov_bounded_adapted_brownian`, `girsanov_bounded_predictable_brownian`, `path_kl_nonneg_of_unit_density`, `cramer_rao_of_zero_mean_score`, `ito_score_mean_zero`, `girsanov_cramer_rao_ito_score` | `full` |
 | `ContinuousTUR/FokkerPlanckNESS.lean` | `FokkerPlanckNESS1D.current_const`, `FokkerPlanckNESS1D.entropyProdRate_nonneg`, `constantDriftRingNESS_entropyProdRate`, `constantDriftRingNESS_entropyProdRate_pos` | `full` |
 | `ContinuousTUR/MainTheorem.lean` | `continuous_stratonovich_tur_of_score`, `continuous_stratonovich_tur_arbitrary_init`, `stratonovich_tur_cantelli_floor`, `ring_ness_tur_saturation` | `full` |
-| `Frontier.lean` | `fokker_planck_ness_exists`, `stratonovich_linear_response_from_ness` | `frontier` (`sorry`) |
 
 ## Build & Axiom Audit
 
